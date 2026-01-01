@@ -61,7 +61,7 @@ export default function TransactionsScreen({ navigation }) {
                     <Text style={styles.subtitle}>{item.category} • {new Date(item.date).toLocaleDateString()}</Text>
                 </View>
                 <Text style={[styles.amount, { color: color }]}>
-                    {isIncome ? '+' : '-'}${Number(item.amount).toFixed(2)}
+                    {isIncome ? '+' : '-'}₹{Number(item.amount).toFixed(2)}
                 </Text>
             </View>
         );

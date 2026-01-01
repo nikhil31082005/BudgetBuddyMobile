@@ -161,14 +161,14 @@ export default function AnalyticsScreen() {
                             <Ionicons name="arrow-down" size={16} color="#1976D2" />
                         </View>
                         <Text style={styles.summaryLabel}>Income</Text>
-                        <Text style={[styles.summaryValue, { color: '#1976D2' }]}>${analyticsData.totalIncome}</Text>
+                        <Text style={[styles.summaryValue, { color: '#1976D2' }]}>₹{analyticsData.totalIncome}</Text>
                     </View>
                     <View style={[styles.summaryCard, { backgroundColor: '#FFEBEE' }]}>
                         <View style={[styles.summaryIconContainer, { backgroundColor: 'rgba(211, 47, 47, 0.1)' }]}>
                             <Ionicons name="arrow-up" size={16} color="#D32F2F" />
                         </View>
                         <Text style={styles.summaryLabel}>Expense</Text>
-                        <Text style={[styles.summaryValue, { color: '#D32F2F' }]}>${analyticsData.totalExpense}</Text>
+                        <Text style={[styles.summaryValue, { color: '#D32F2F' }]}>₹{analyticsData.totalExpense}</Text>
                     </View>
                 </View>
 
@@ -178,7 +178,7 @@ export default function AnalyticsScreen() {
                             <Ionicons name="wallet" size={16} color="#009688" />
                         </View>
                         <Text style={styles.summaryLabel}>Total Savings (Goal)</Text>
-                        <Text style={[styles.summaryValue, { color: '#009688' }]}>${analyticsData.totalSavings}</Text>
+                        <Text style={[styles.summaryValue, { color: '#009688' }]}>₹{analyticsData.totalSavings}</Text>
                     </View>
                 </View>
 

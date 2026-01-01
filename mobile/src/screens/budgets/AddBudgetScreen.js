@@ -72,7 +72,7 @@ export default function AddBudgetScreen({ navigation }) {
 
                 {/* Amount Input */}
                 <View style={styles.amountContainer}>
-                    <Text style={styles.currencySymbol}>$</Text>
+                    <Text style={styles.currencySymbol}>₹</Text>
                     <TextInput
                         style={styles.inputAmount}
                         placeholder="0.00"

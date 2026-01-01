@@ -63,7 +63,7 @@ export default function AddTransactionScreen({ navigation }) {
         if (type === 'expense') {
             const parsedAmount = parseFloat(amount);
             if (parsedAmount > balance) {
-                Alert.alert('Insufficient Funds', `You only have $${balance.toFixed(2)} available.`);
+                Alert.alert('Insufficient Funds', `You only have ₹${balance.toFixed(2)} available.`);
                 return;
             }
         }
@@ -137,7 +137,7 @@ export default function AddTransactionScreen({ navigation }) {
 
                 {/* Amount Input INSIDE Header */}
                 <View style={styles.amountContainer}>
-                    <Text style={styles.currencySymbol}>$</Text>
+                    <Text style={styles.currencySymbol}>₹</Text>
                     <TextInput
                         style={styles.inputAmount}
                         placeholder="0.00"

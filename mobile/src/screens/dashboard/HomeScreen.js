@@ -55,7 +55,7 @@ export default function HomeScreen({ navigation }) {
             </View>
             <View style={styles.amountContainer}>
                 <Text style={[styles.amount, { color: item.type === 'income' ? '#2E7D32' : '#C62828' }]}>
-                    {item.type === 'income' ? '+' : '-'}${Number(item.amount).toFixed(2)}
+                    {item.type === 'income' ? '+' : '-'}₹{Number(item.amount).toFixed(2)}
                 </Text>
                 <Text style={styles.date}>{new Date(item.date).toLocaleDateString()}</Text>
             </View>
@@ -93,7 +93,7 @@ export default function HomeScreen({ navigation }) {
                     style={styles.balanceCard}
                 >
                     <Text style={styles.cardLabel}>TOTAL BALANCE</Text>
-                    <Text style={styles.balanceAmount}>${balance.toFixed(2)}</Text>
+                    <Text style={styles.balanceAmount}>₹{balance.toFixed(2)}</Text>
 
                     <View style={styles.cardRow}>
                         <View style={styles.cardStat}>
@@ -102,7 +102,7 @@ export default function HomeScreen({ navigation }) {
                             </View>
                             <View>
                                 <Text style={styles.statLabel}>Income</Text>
-                                <Text style={styles.statValue}>${income.toFixed(2)}</Text>
+                                <Text style={styles.statValue}>₹{income.toFixed(2)}</Text>
                             </View>
                         </View>
                         <View style={styles.cardStat}>
@@ -111,7 +111,7 @@ export default function HomeScreen({ navigation }) {
                             </View>
                             <View>
                                 <Text style={styles.statLabel}>Expense</Text>
-                                <Text style={styles.statValue}>${expense.toFixed(2)}</Text>
+                                <Text style={styles.statValue}>₹{expense.toFixed(2)}</Text>
                             </View>
                         </View>
                     </View>

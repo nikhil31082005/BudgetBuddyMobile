@@ -52,7 +52,7 @@ export default function AddGoalScreen({ navigation }) {
 
                 {/* Target Amount Input in Header */}
                 <View style={styles.amountContainer}>
-                    <Text style={styles.currencySymbol}>$</Text>
+                    <Text style={styles.currencySymbol}>₹</Text>
                     <TextInput
                         style={styles.inputAmount}
                         placeholder="0.00"

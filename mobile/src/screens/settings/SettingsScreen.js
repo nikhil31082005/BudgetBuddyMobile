@@ -111,7 +111,7 @@ export default function SettingsScreen({ navigation }) {
         }
         dispatch(setMonthlyGoal(amount));
         setIsGoalModalVisible(false);
-        Alert.alert("Goal Updated", `Your monthly spending goal is set to $${amount}`);
+        Alert.alert("Goal Updated", `Your monthly spending goal is set to ₹${amount}`);
     }
 
     const toggleNotifications = async () => {
@@ -245,7 +245,7 @@ export default function SettingsScreen({ navigation }) {
                     <View style={styles.statsRow}>
                         <View style={styles.statItem}>
                             <Text style={styles.statLabel}>GOAL</Text>
-                            <Text style={styles.statValue}>${user?.monthlyGoal || '5000'}</Text>
+                            <Text style={styles.statValue}>₹{user?.monthlyGoal || '5000'}</Text>
                         </View>
                         <View style={styles.statDivider} />
                         <View style={styles.statItem}>
@@ -360,7 +360,7 @@ export default function SettingsScreen({ navigation }) {
             >
                 <View style={styles.modalOverlay}>
                     <View style={styles.modalContent}>
-                        <Text style={styles.modalTitle}>Set Monthly Goal ($)</Text>
+                        <Text style={styles.modalTitle}>Set Monthly Goal (₹)</Text>
                         <TextInput
                             style={styles.input}
                             value={String(goalInput)}

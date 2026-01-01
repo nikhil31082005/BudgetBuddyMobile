@@ -47,7 +47,7 @@ export default function GoalListScreen({ navigation }) {
 
         const parsedAmount = parseFloat(amountToAdd);
         if (parsedAmount > balance) {
-            Alert.alert('Insufficient Funds', `You only have $${balance.toFixed(2)} available.`);
+            Alert.alert('Insufficient Funds', `You only have ₹${balance.toFixed(2)} available.`);
             return;
         }
 
@@ -71,7 +71,7 @@ export default function GoalListScreen({ navigation }) {
         } else {
             Alert.alert(
                 'Abandon Goal?',
-                `You have saved $${goal.savedAmount}. Deleting this goal will refund the full amount to your balance.`,
+                `You have saved ₹${goal.savedAmount}. Deleting this goal will refund the full amount to your balance.`,
                 [
                     { text: 'Cancel', style: 'cancel' },
                     {
@@ -101,7 +101,7 @@ export default function GoalListScreen({ navigation }) {
         }
         const spent = parseFloat(spentAmount);
         if (spent > goalToClose.savedAmount) {
-            Alert.alert('Error', `You cannot spend more than you saved ($${goalToClose.savedAmount})`);
+            Alert.alert('Error', `You cannot spend more than you saved (₹${goalToClose.savedAmount})`);
             return;
         }
         confirmClose(goalToClose, 'achieved', spent);
@@ -143,17 +143,17 @@ export default function GoalListScreen({ navigation }) {
 
                 <View style={styles.amountRow}>
                     <Text style={[styles.savedAmount, isHistory && { color: statusColor }]}>
-                        ${item.savedAmount.toFixed(0)}
+                        ₹{item.savedAmount.toFixed(0)}
                     </Text>
-                    <Text style={styles.targetAmount}> / ${item.targetAmount.toLocaleString()}</Text>
+                    <Text style={styles.targetAmount}> / ₹{item.targetAmount.toLocaleString()}</Text>
                 </View>
 
                 {isHistory ? (
                     <View style={styles.historyDetails}>
                         <Text style={styles.historyText}>
                             {item.status === 'achieved'
-                                ? `Spent: $${item.spentAmount} • Refunded: $${(item.finalSavedAmount - item.spentAmount).toFixed(0)}`
-                                : `Refunded: $${item.finalSavedAmount}`
+                                ? `Spent: ₹${item.spentAmount} • Refunded: ₹${(item.finalSavedAmount - item.spentAmount).toFixed(0)}`
+                                : `Refunded: ₹${item.finalSavedAmount}`
                             }
                         </Text>
                     </View>
@@ -248,7 +248,7 @@ export default function GoalListScreen({ navigation }) {
                             </TouchableOpacity>
                         </View>
                         <View style={styles.inputContainer}>
-                            <Text style={styles.currencySymbol}>$</Text>
+                            <Text style={styles.currencySymbol}>₹</Text>
                             <TextInput
                                 style={styles.input}
                                 placeholder="0.00"
@@ -279,13 +279,13 @@ export default function GoalListScreen({ navigation }) {
                         </View>
 
                         <Text style={styles.modalSubText}>
-                            You saved ${goalToClose?.savedAmount}.
+                            You saved ₹{goalToClose?.savedAmount}.
                             How much did you actually spend?
                         </Text>
                         <Text style={styles.modalHint}>(The rest will be added to your balance)</Text>
 
                         <View style={styles.inputContainer}>
-                            <Text style={styles.currencySymbol}>$</Text>
+                            <Text style={styles.currencySymbol}>₹</Text>
                             <TextInput
                                 style={styles.input}
                                 placeholder="0.00"

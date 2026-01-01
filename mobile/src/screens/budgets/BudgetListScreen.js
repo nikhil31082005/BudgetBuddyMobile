@@ -81,7 +81,7 @@ export default function BudgetListScreen({ navigation }) {
                         <Text style={styles.budgetName}>{item.name}</Text>
                         <Text style={styles.budgetPeriod}>{item.period} Limit</Text>
                     </View>
-                    <Text style={styles.amountText}>${item.amount}</Text>
+                    <Text style={styles.amountText}>₹{item.amount}</Text>
                 </View>
 
                 <View style={styles.progressContainer}>
@@ -97,10 +97,10 @@ export default function BudgetListScreen({ navigation }) {
 
                 <View style={styles.statsRow}>
                     <Text style={styles.spentText}>
-                        <Text style={{ color: progressColor, fontWeight: 'bold' }}>${spent.toFixed(0)}</Text> spent
+                        <Text style={{ color: progressColor, fontWeight: 'bold' }}>₹{spent.toFixed(0)}</Text> spent
                     </Text>
                     <Text style={styles.remainingText}>
-                        ${Math.max(item.amount - spent, 0).toFixed(0)} remaining
+                        ₹{Math.max(item.amount - spent, 0).toFixed(0)} remaining
                     </Text>
                 </View>
             </View>
